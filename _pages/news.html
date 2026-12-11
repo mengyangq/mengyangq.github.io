@@ -1,0 +1,20 @@
+---
+layout: archive
+title: "News"
+permalink: /news/
+author_profile: false
+---
+{% assign years = site.data.news | group_by_exp: "n", "n.date | slice: 0, 4" %}
+{% for y in years %}
+<section class="news-year">
+  <h2>{{ y.name }}</h2>
+  <ol class="news-list">
+    {% for n in y.items %}
+    <li>
+      <span class="news-month">{{ n.date | append: '-01' | date: '%b' }}</span>
+      <span class="news-text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}

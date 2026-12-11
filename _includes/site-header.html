@@ -1,0 +1,12 @@
+{% include base_path %}
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="{{ base_path }}/">{{ site.title }}</a>
+    <nav class="site-nav" aria-label="Main">
+      {% for link in site.data.navigation.main %}
+        {% if link.url contains '://' %}{% assign url = link.url %}{% else %}{% assign url = link.url | prepend: base_path %}{% endif %}
+        <a href="{{ url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>

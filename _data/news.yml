@@ -1,0 +1,43 @@
+# News items, newest first. The home page shows the first few (see news_count
+# in _pages/about.md); the News page (/news/) shows all of them, grouped by year.
+#
+#   date:  year and month, as "YYYY-MM"
+#   text:  the full item, in Markdown (links, *italics*)
+#   short: optional shorter version for the home page
+
+- date: "2026-11"
+  text: "Paper accepted for publication in *Findings of the Association for Computational Linguistics: EACL 2027*: LLMs Probe, Experts Decide: Disagreement-Guided Taxonomy Refinement."
+  short: "Paper accepted to Findings of EACL 2027 on disagreement-guided taxonomy refinement."
+
+- date: "2026-11"
+  text: "Two virtual presentations at *ASHA 2026*: [A Network-Based Landscape Review of the Application of Artificial Intelligence in Speech Sound Disorders](https://www.youtube.com/watch?v=ei7DR9dNNvU) and [AI-Enhanced Asynchronous Instruction in Undergraduate CSD Education: A Pilot Study](https://www.youtube.com/watch?v=LQlJ5k4vgo8)."
+  short: "Two virtual presentations at ASHA 2026."
+
+- date: "2026-10"
+  text: "My forthcoming book with Jungyeul Park, [*Chinese Grammatical Error Correction: A Methodological Guide to Datasets, Taxonomy, Evaluation, and Systems*](https://link.springer.com/book/9783032459879), is now listed by Springer, with publication scheduled for 2027."
+  short: "Forthcoming book with Jungyeul Park, *Chinese Grammatical Error Correction*, listed by Springer for 2027."
+
+- date: "2026-05"
+  text: "Co-authored paper accepted for publication in *American Journal of Speech-Language Pathology*: [Paired-Comparison Versus Cross-Sectional Approaches for Assessing Longitudinal Speech Change in Parkinson's Disease Following Deep Brain Stimulation of the Subthalamic Nucleus](https://doi.org/10.1044/2026_AJSLP-26-00092)."
+  short: "Co-authored paper accepted in the American Journal of Speech-Language Pathology."
+
+- date: "2026-05"
+  text: "Poster presented at *CMCL 2026*: [Can LLMs Simulate Human Behavioral Variability? A Case Study in the Phonemic Fluency Task](/publication/qiu-etal-2026-llm)."
+
+- date: "2026-04"
+  text: "Co-authored paper accepted for publication in *Electronics*: [Bias in Large Language Models: Origin, Evaluation, and Mitigation](https://doi.org/10.3390/electronics15091824)."
+
+- date: "2026-04"
+  text: "Paper accepted at *ICAIE 2026*: [Automated Writing Evaluation with Corrective Feedback](https://doi.org/10.1109/ICAIE70080.2026.11751221)."
+
+- date: "2026-04"
+  text: "Presented at the *2026 NJSHA Convention*: [How Is AI Being Used Across Communication Disorders? A Review of the Research](/presentations/sun_etal_2026_how)."
+
+- date: "2026-03"
+  text: "Paper accepted at *CMCL 2026*: Can LLMs Simulate Human Behavioral Variability? A Case Study in the Phonemic Fluency Task."
+
+- date: "2026-03"
+  text: "Abstract accepted for poster presentation at the *55th Clinical Aphasiology Conference*: Bridging Disciplines in AI for Aphasia Research: A Network Analysis of Publication Abstracts Across CS and Non-CS Venues."
+
+- date: "2026-01"
+  text: "Joined the Department of Speech-Language Pathology at Saint Elizabeth University as Assistant Professor."

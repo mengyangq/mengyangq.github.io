@@ -1,0 +1,82 @@
+---
+layout: default
+---
+{% include base_path %}
+{% assign a = site.author %}
+<div role="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__person">
+        <img class="hero__photo" src="{{ base_path }}/images/{{ a.avatar }}" alt="{{ a.name }}" width="220" height="220">
+        {% if page.affiliation %}<p class="hero__affiliation">{{ page.affiliation | join: '<br>' }}</p>{% endif %}
+      </div>
+      <div class="hero__text">
+        <h1 class="hero__headline">{{ page.headline }}</h1>
+        <p class="hero__tagline">{{ page.tagline }}</p>
+        <div class="hero__buttons">
+          {% if a.email %}<a class="button button--primary" href="mailto:{{ a.email }}">Email me</a>{% endif %}
+          <a class="button {% if a.email %}button--secondary{% else %}button--primary{% endif %}" href="{{ base_path }}/cv/">CV</a>
+        </div>
+        <div class="hero__links">
+          {% if a.googlescholar %}<a href="{{ a.googlescholar }}">Google Scholar</a>{% endif %}
+          {% if a.orcid %}<a href="{{ a.orcid }}">ORCID</a>{% endif %}
+          {% if a.researchgate %}<a href="{{ a.researchgate }}">ResearchGate</a>{% endif %}
+          {% if a.github %}<a href="https://github.com/{{ a.github }}">GitHub</a>{% endif %}
+          {% if a.linkedin %}<a href="https://www.linkedin.com/in/{{ a.linkedin }}">LinkedIn</a>{% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% if page.research %}
+  <section class="home-section">
+    <div class="wrap">
+      <h2 class="section-title">Research</h2>
+      <div class="cards">
+        {% for r in page.research %}
+        <div class="card">
+          {% if r.icon == "network" %}
+          <svg class="card__icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="8" r="2.5"></circle><circle cx="10" cy="18" r="2.5"></circle><path d="M8.3 7l7.4 0.8M7.2 8.2l1.9 7.4M16.6 10.2l-4.8 6"></path></svg>
+          {% else %}
+          <svg class="card__icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"></path><path d="M15 17l2 2 4-4"></path></svg>
+          {% endif %}
+          <h3 class="card__title">{{ r.title }}</h3>
+          <p>{{ r.text }}</p>
+          {% if r.note %}<p class="card__note">{{ r.note }}</p>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="home-section">
+    <div class="wrap two-col">
+      <div>
+        <h2>News</h2>
+        <ul class="feed">
+          {% for n in site.data.news limit: page.news_count %}
+          <li>
+            <span class="feed__date">{{ n.date | append: '-01' | date: '%b %Y' }}</span>
+            <span class="feed__text">{{ n.short | default: n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        <a class="more-link" href="{{ base_path }}/news/">All news →</a>
+      </div>
+      <div>
+        <h2>Recent publications</h2>
+        <ul class="feed">
+          {% assign pubs = site.publications | sort: 'date' | reverse %}
+          {% for p in pubs limit: page.publications_count %}
+          <li>
+            <a class="feed__title" href="{{ base_path }}{{ p.url }}">{{ p.title }}</a>
+            <span class="feed__venue">{{ p.venue }}, {{ p.date | date: '%Y' }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        <a class="more-link" href="{{ base_path }}/publications/">All publications →</a>
+      </div>
+    </div>
+  </section>
+</div>

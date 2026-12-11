@@ -1,12 +1,21 @@
 ---
 layout: archive
-title: "Forthcoming"
+title: "Teaching"
 permalink: /teaching/
-author_profile: true
+author_profile: false
 ---
-
 {% include base_path %}
+<p class="page__content">My interactive course labs are collected at <a href="https://mengyang.dev/slp-education/">SLP Education</a>.</p>
 
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+<div class="teach-cards">
+  <a class="teach-card" href="https://mengyang.dev/slp-education/phonetics-lab/">
+    <span class="teach-card__level">Undergraduate</span>
+    <span class="teach-card__title">Phonetics Lab</span>
+    <span class="teach-card__text">The lab component of a phonetics course: hear, see and build the sounds of English.</span>
+  </a>
+  <a class="teach-card" href="https://mengyang.dev/slp-education/aphasia-lab/">
+    <span class="teach-card__level">Graduate</span>
+    <span class="teach-card__title">Aphasia Lab</span>
+    <span class="teach-card__text">The lab component of an aphasia course: hands-on practice in clinical reasoning, with feedback on every answer.</span>
+  </a>
+</div>

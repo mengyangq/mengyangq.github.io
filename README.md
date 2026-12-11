@@ -1,7 +1,28 @@
+# mengyang.dev
+
+Personal academic website of Mengyang Qiu, built with Jekyll on GitHub Pages.
+It started from the [Academic Pages](https://academicpages.github.io/) template and was
+redesigned in December 2026 (designed in collaboration with Claude).
+
+**To add news, publications or presentations, or change the home page, see [UPDATING.md](UPDATING.md).**
+
+What changed in the redesign:
+- New home page (`_layouts/home.html`, text in `_pages/about.md`): hero, two research cards,
+  latest news and recent publications.
+- News lives in `_data/news.yml`; full archive at `/news/`.
+- New header, footer and styles (`assets/css/site.css`): Buffalo blue, Inter fonts,
+  dark mode that follows the system setting, footer always at the bottom of the window.
+- Teaching page links to SLP Education.
+- The author sidebar, theme toggle, MathJax and Mermaid are no longer loaded.
+- Template demo pages and unused files were moved out of the repository.
+
+---
+
+The original Academic Pages instructions follow.
+
 # Academic Pages
 **Academic Pages is a GitHub Pages template for personal and professional portfolio-oriented websites.**
 
-![Academic Pages template example](images/themes/homepage-light.png "Academic Pages template example")
 
 # Getting Started
 

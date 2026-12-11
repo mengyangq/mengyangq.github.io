@@ -23,8 +23,9 @@ main:
   #- title: "Blog Posts"
   # url: /year-archive/
     
-  - title: "CV"
-    url: /cv/
+  # CV is linked from the button on the home page instead of the top menu.
+  #- title: "CV"
+  #  url: /cv/
     
   # - title: "CV"
   #   url: /cv-json/
