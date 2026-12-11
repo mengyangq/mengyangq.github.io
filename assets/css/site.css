@@ -182,5 +182,6 @@ body #main .pagination { border-color: var(--line) !important; }
 .news-list li.news-same-month { border-top: 0; padding-top: 0; }
 
 /* Profile links with small brand icons (inline SVG, colored by the link color) */
-.hero__links a { display: inline-flex; align-items: center; gap: 6px; }
-.hero__links .profile-icon { width: 16px; height: 16px; flex: none; }
+.hero__links a { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; }
+.hero__links a span { text-decoration: underline; text-underline-offset: 3px; }
+.hero__links .profile-icon { display: block; width: 16px; height: 16px; flex: none; }
