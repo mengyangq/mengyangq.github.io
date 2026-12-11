@@ -15,7 +15,7 @@ layout: default
         <p class="hero__tagline">{{ page.tagline }}</p>
         <div class="hero__buttons">
           {% if a.email %}<a class="button button--primary" href="mailto:{{ a.email }}">Email me</a>{% endif %}
-          <a class="button {% if a.email %}button--secondary{% else %}button--primary{% endif %}" href="{{ base_path }}/cv/">CV</a>
+          <a class="button {% if a.email %}button--secondary{% else %}button--primary{% endif %}" href="{{ base_path }}/files/CV_MQ.pdf" target="_blank" rel="noopener">CV</a>
         </div>
         <div class="hero__links">
           {% if a.googlescholar %}<a href="{{ a.googlescholar }}">Google Scholar</a>{% endif %}

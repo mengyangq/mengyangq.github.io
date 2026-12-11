@@ -9,9 +9,16 @@ author_profile: false
 <section class="news-year">
   <h2>{{ y.name }}</h2>
   <ol class="news-list">
+    {% assign prev = "" %}
     {% for n in y.items %}
+    {% if n.date == prev %}
+    <li class="news-same-month">
+      <span class="news-month"></span>
+    {% else %}
     <li>
       <span class="news-month">{{ n.date | append: '-01' | date: '%b' }}</span>
+    {% endif %}
+    {% assign prev = n.date %}
       <span class="news-text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
     </li>
     {% endfor %}

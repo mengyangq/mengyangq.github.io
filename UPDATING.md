@@ -36,7 +36,8 @@ In `_config.yml`, under `author:`, fill in `email: "you@example.edu"`.
 Without an email, the home page shows only the CV button.
 
 ## Update the CV
-Replace `files/CV_MQ.pdf` with the new PDF (keep the same file name).
+Replace `files/CV_MQ.pdf` with the new PDF (keep the same file name). The CV button on the
+home page opens this PDF in a new tab. There is no separate CV page.
 
 ## Change the photo
 Replace `images/mengyang.jpg`. Keep it small: about 480 × 480 pixels, under 100 KB.

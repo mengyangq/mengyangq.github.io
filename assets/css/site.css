@@ -173,3 +173,10 @@ body #main hr, .page__related { border-color: var(--line) !important; }
 .pagination--pager { border: 1px solid var(--line) !important; color: var(--accent) !important; background: transparent !important; font-family: var(--font-body); }
 .pagination--pager:hover { background: var(--tint) !important; }
 .pagination--pager.disabled { color: var(--muted) !important; }
+
+/* Pager divider on single pages: use the site line color in light and dark */
+body #main .pagination { border-color: var(--line) !important; }
+
+
+/* News archive: show each month once; later items in the same month sit under it without a divider */
+.news-list li.news-same-month { border-top: 0; padding-top: 0; }
