@@ -180,3 +180,7 @@ body #main .pagination { border-color: var(--line) !important; }
 
 /* News archive: show each month once; later items in the same month sit under it without a divider */
 .news-list li.news-same-month { border-top: 0; padding-top: 0; }
+
+/* Profile links with small brand icons (inline SVG, colored by the link color) */
+.hero__links a { display: inline-flex; align-items: center; gap: 6px; }
+.hero__links .profile-icon { width: 16px; height: 16px; flex: none; }
