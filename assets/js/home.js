@@ -22,12 +22,18 @@
   var cx = cv.getContext("2d"), pts = [], W = 0, H = 0, raf = 0, visible = true, LINK = 130;
   function size() {
     var r = cv.getBoundingClientRect(), p = window.devicePixelRatio || 1;
-    W = r.width; H = r.height;
+    var w = r.width, h = r.height;
+    if (w === W && h === H) return false; /* nothing changed (e.g. a phone's address bar hiding) */
+    var sx = W ? w / W : 1, sy = H ? h / H : 1;
+    W = w; H = h;
     cv.width = Math.round(W * p); cv.height = Math.round(H * p);
     cx.setTransform(p, 0, 0, p, 0, 0);
+    /* keep the existing nodes where they are (scaled to the new size), then add or drop a few */
+    pts.forEach(function (a) { a.x *= sx; a.y *= sy; });
     var n = Math.min(70, Math.round(W * H / 16000));
-    pts = [];
-    for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.18, vy: (Math.random() - 0.5) * 0.18 });
+    while (pts.length < n) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.18, vy: (Math.random() - 0.5) * 0.18 });
+    pts.length = n;
+    return true;
   }
   function draw() {
     var color = getComputedStyle(cv).color, dark = root.getAttribute("data-theme") === "dark";
@@ -54,10 +60,14 @@
     for (i = 0; i < pts.length; i++) { cx.beginPath(); cx.arc(pts[i].x, pts[i].y, 2.4, 0, 7); cx.fill(); }
     if (!still && visible) raf = requestAnimationFrame(draw);
   }
-  function restart() { cancelAnimationFrame(raf); size(); draw(); }
-  restart();
+  size(); draw();
   var resizeTimer;
-  window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(restart, 200); });
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (size() && (still || !visible)) draw(); /* a running animation picks up the new size by itself */
+    }, 200);
+  });
   /* Pause while the hero is scrolled out of view */
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
