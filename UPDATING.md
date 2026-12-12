@@ -55,6 +55,12 @@ the visitor's system setting. The page frame (header, footer) is in
 `_layouts/default.html`, `_includes/site-header.html` and `_includes/site-footer.html`;
 the home page layout is `_layouts/home.html`.
 
+## Home page motion
+The drifting network behind the top of the home page and the fade-up of sections as you
+scroll are in `assets/js/home.js` (styles at the end of `assets/css/site.css`). Both stay
+still for visitors who turn on "reduce motion". To turn the network off, delete the
+`<canvas class="hero__net" ...>` line in `_layouts/home.html`.
+
 ## Old and unused files
 The template's demo pages, old images, the previous CV and a full backup of the site
 before the redesign were moved out of this folder, to `../_to_delete/`

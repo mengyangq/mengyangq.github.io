@@ -5,6 +5,7 @@ layout: default
 {% assign a = site.author %}
 <div role="main">
   <section class="hero">
+    <canvas class="hero__net" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero__person">
         <img class="hero__photo" src="{{ base_path }}/images/{{ a.avatar }}" alt="{{ a.name }}" width="220" height="220">
@@ -80,3 +81,4 @@ layout: default
     </div>
   </section>
 </div>
+<script src="{{ base_path }}/assets/js/home.js?v={{ site.time | date: '%s' }}" defer></script>

@@ -185,3 +185,21 @@ body #main .pagination { border-color: var(--line) !important; }
 .hero__links a { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; }
 .hero__links a span { text-decoration: underline; text-underline-offset: 3px; }
 .hero__links .profile-icon { display: block; width: 16px; height: 16px; flex: none; }
+
+/* Phones: the menu sits on its own line, left edge of the link text flush with the name */
+@media (max-width: 640px) {
+  .site-nav { flex-basis: 100%; margin-left: -12px; }
+}
+/* Long DOI links in citations wrap instead of widening the page on small phones */
+body #main { overflow-wrap: break-word; }
+
+/* Hero: faint drifting network behind the content (drawn by assets/js/home.js) */
+.hero { position: relative; overflow: hidden; }
+.hero > .wrap { position: relative; z-index: 1; }
+.hero__net { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%, #000 100%); mask-image: linear-gradient(90deg, transparent 0, #000 30%, #000 100%); }
+
+/* Home sections fade up as they scroll into view (only when home.js runs and motion is allowed) */
+.has-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.has-reveal .reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .has-reveal .reveal { opacity: 1; transform: none; transition: none; } }
