@@ -95,9 +95,12 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--ink); }
 .hero__tagline { margin: 0 0 28px; font-size: 18px; line-height: 1.6; color: var(--body); max-width: 640px; }
 .hero__buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero__links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+/* Once the heading drops below the photo (tablet and phone widths), center the photo and title */
+@media (max-width: 880px) {
+  .hero__person { flex-basis: 100%; }
+}
 @media (max-width: 600px) {
   .hero .wrap { padding-top: 48px; padding-bottom: 48px; }
-  .hero__person { flex-basis: 100%; }
   .hero__photo { width: 160px; height: 160px; }
   .hero__headline { font-size: 38px; }
 }
