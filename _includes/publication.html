@@ -1,0 +1,55 @@
+{% comment %} One paper on the Publications page. {% endcomment %}
+{% assign p = include.p %}
+{% assign month = p.date | date: '%b' %}
+{% assign year = p.date | date: '%Y' %}
+{% assign cite_venue = p.venue_apa | default: p.venue %}
+
+{% comment %} Author line: last names only, own name in bold. {% endcomment %}
+{% assign people = p.authors | remove: '& ' | split: '., ' %}
+{% capture names %}{% for a in people %}{% assign n = a | split: ', ' | first %}{% unless forloop.first %}{% if forloop.last %} &amp; {% else %}, {% endif %}{% endunless %}{% if n == 'Qiu' %}<b>Qiu</b>{% else %}{{ n }}{% endif %}{% endfor %}{% endcapture %}
+
+{% comment %} BibTeX, built from the same fields as the APA citation. {% endcomment %}
+{% assign bib_authors = p.authors | replace: '., & ', '. and ' | replace: '., ', '. and ' %}
+{% assign open = '{{' %}{% assign close = '}}' %}
+{% capture bib %}{% if p.type == 'journal' %}@article{% else %}@inproceedings{% endif %}{ {{- p.bibkey -}} ,
+  title = {{ open }}{{ p.title | split: '&' | join: '\&' }}{{ close }},
+  author = { {{- bib_authors -}} },
+  {% if p.type == 'journal' %}journal{% else %}booktitle{% endif %} = { {{- cite_venue | split: '&' | join: '\&' -}} },
+  year = { {{- year -}} },
+{%- if p.volume %}
+  volume = { {{- p.volume -}} },{% endif %}
+{%- if p.issue %}
+  number = { {{- p.issue -}} },{% endif %}
+{%- if p.pages %}
+  pages = { {{- p.pages | replace: '–', '--' -}} },{% endif %}
+{%- if p.link contains 'doi.org/' %}
+  doi = { {{- p.link | split: 'doi.org/' | last -}} },{% endif %}
+  url = { {{- p.link -}} }
+}
+{% endcapture %}
+<li class="pub" data-topics="{{ p.topics | join: ' ' }}" data-month="{{ month }}">
+  <div class="pub__month">{% if include.first %}{{ month }}{% endif %}</div>
+  <div class="pub__main">
+    <h3 class="pub__title">{{ p.title | escape }}</h3>
+    <p class="pub__authors">{{ names }}</p>
+    <p class="pub__venue">{{ p.venue | escape }}</p>
+    <div class="pub__topics">{% for t in site.data.topics %}{% if p.topics contains t.key %}<span class="pub-topic pub-topic--{{ t.key }}">{{ t.label | escape }}</span>{% endif %}{% endfor %}</div>
+  </div>
+  <div class="pub__buttons">
+    <a class="pub-btn" href="{{ p.link }}" aria-label="Link: {{ p.title | escape }}">Link</a>
+    {% if p.pdf %}<a class="pub-btn" href="{{ p.pdf }}" aria-label="PDF: {{ p.title | escape }}">PDF</a>{% endif %}
+    <button type="button" class="pub-btn" data-cite aria-expanded="false" aria-controls="cite-{{ p.bibkey }}" aria-label="Cite: {{ p.title | escape }}">Cite</button>
+    {% if p.poster %}<a class="pub-btn" href="{{ p.poster }}" aria-label="Poster: {{ p.title | escape }}">Poster</a>{% endif %}
+    {% if p.slides %}<a class="pub-btn" href="{{ p.slides }}" aria-label="Slides: {{ p.title | escape }}">Slides</a>{% endif %}
+    {% if p.code_data %}<a class="pub-btn" href="{{ p.code_data }}" aria-label="Code/Data: {{ p.title | escape }}">Code/Data</a>{% endif %}
+    {% if p.demo %}<a class="pub-btn" href="{{ p.demo }}" aria-label="Demo: {{ p.title | escape }}">Demo</a>{% endif %}
+  </div>
+  <div class="pub__cite" id="cite-{{ p.bibkey }}" hidden>
+    <p class="pub__cite-label">APA 7</p>
+    <p class="pub__apa">{{ p.authors | escape }} ({{ year }}). {{ p.title_apa | escape }}. <em>{{ cite_venue | escape }}{% if p.volume %}, {{ p.volume }}{% endif %}</em>{% if p.issue %}({{ p.issue }}){% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}. <a href="{{ p.link }}">{{ p.link }}</a></p>
+    <div class="pub__buttons">
+      <button type="button" class="pub-btn" data-copy>Copy citation</button>
+      <a class="pub-btn" download="{{ p.bibkey }}.bib" href="data:application/x-bibtex;charset=utf-8,{{ bib | url_encode | replace: '+', '%20' }}">Download .bib</a>
+    </div>
+  </div>
+</li>

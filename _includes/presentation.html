@@ -1,0 +1,27 @@
+{% comment %} One item on the Presentations page (same look as publication.html). {% endcomment %}
+{% assign p = include.p %}
+{% assign id = p.path | split: '/' | last | remove: '.md' %}
+{% assign description = p.content | strip %}
+
+{% comment %} Author line: last names only, own name in bold. {% endcomment %}
+{% assign people = p.authors | remove: '& ' | split: '., ' %}
+{% capture names %}{% for a in people %}{% assign n = a | split: ', ' | first %}{% unless forloop.first %}{% if forloop.last %} &amp; {% else %}, {% endif %}{% endunless %}{% if n == 'Qiu' %}<b>Qiu</b>{% else %}{{ n }}{% endif %}{% endfor %}{% endcapture %}
+<li class="pub">
+  <div class="pub__month">{% if include.first %}{{ p.date | date: '%b' }}{% endif %}</div>
+  <div class="pub__main">
+    <h3 class="pub__title">{{ p.title | escape }}</h3>
+    <p class="pub__authors">{{ names }}</p>
+    <p class="pub__venue">{{ p.venue | escape }}</p>
+    <p class="pub__where">{{ p.type | escape }}, {% if p.location == 'Online' %}online{% else %}{{ p.location | escape }}{% endif %}</p>
+    <div class="pub__topics">{% for t in site.data.topics %}{% if p.topics contains t.key %}<span class="pub-topic pub-topic--{{ t.key }}">{{ t.label | escape }}</span>{% endif %}{% endfor %}</div>
+  </div>
+  {% if p.slides or p.poster or p.video or description != '' %}
+  <div class="pub__buttons">
+    {% if description != '' %}<button type="button" class="pub-btn" data-description aria-expanded="false" aria-controls="description-{{ id }}" aria-label="Description: {{ p.title | escape }}">Description</button>{% endif %}
+    {% if p.slides %}<a class="pub-btn" href="{{ p.slides }}" aria-label="Slides: {{ p.title | escape }}">Slides</a>{% endif %}
+    {% if p.poster %}<a class="pub-btn" href="{{ p.poster }}" aria-label="Poster: {{ p.title | escape }}">Poster</a>{% endif %}
+    {% if p.video %}<a class="pub-btn" href="{{ p.video }}" aria-label="Video: {{ p.title | escape }}">Video</a>{% endif %}
+  </div>
+  {% endif %}
+  {% if description != '' %}<div class="pub__cite pub__description" id="description-{{ id }}" hidden>{{ description }}</div>{% endif %}
+</li>

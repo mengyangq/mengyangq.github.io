@@ -71,7 +71,7 @@ layout: default
           {% assign pubs = site.publications | sort: 'date' | reverse %}
           {% for p in pubs limit: page.publications_count %}
           <li>
-            <a class="feed__title" href="{{ base_path }}{{ p.url }}">{{ p.title }}</a>
+            <a class="feed__title" href="{{ p.link }}">{{ p.title }}</a>
             <span class="feed__venue">{{ p.venue }}, {{ p.date | date: '%Y' }}</span>
           </li>
           {% endfor %}

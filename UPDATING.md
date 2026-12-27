@@ -18,13 +18,58 @@ Open `_data/news.yml` and add an entry **at the top** (newest first):
 - Keep the quotes around `date` and `text`.
 
 ## Add a publication
-Add a Markdown file to `_publications/` (copy an existing one as a template).
-Set `category: cogsci` (Language and Cognition) or `category: nlp` (Natural Language Processing),
-and a `date:`. The 4 newest publications appear on the home page automatically.
-Put the PDF in `files/`.
+Add a Markdown file to `_publications/` (copy an existing one as a template) and fill in
+the fields between the `---` lines. Leave out any line you don't need; nothing goes below
+the second `---`.
+
+```yaml
+title: "Title in Title Case"
+authors: "Qiu, M., Castro, N., & Johns, B. T."   # APA style; page and .bib use this too
+date: 2027-01-15                 # sets the year, the month and the order
+venue: "Journal or proceedings"
+topics: [ai-nlp, lang-cog]       # one or more of: ai-nlp, lang-cog, slp
+
+# Buttons
+link: "https://doi.org/..."      # DOI if there is one, otherwise the official page
+pdf: "/files/name.pdf"           # optional
+poster: "/files/name.pdf"        # optional
+slides: "/files/name.pdf"        # optional
+code_data: "https://..."         # optional: GitHub, OSF, ...
+demo: "https://..."              # optional
+
+# Citation (APA 7 and .bib)
+type: journal                    # or: conference
+title_apa: "Title in sentence case"
+venue_apa: "..."                 # optional, only if the citation words the venue differently
+volume: "35"                     # optional
+issue: "5"                       # optional
+pages: "2243–2261"               # optional (or the article number)
+bibkey: qiu2027word              # must be different for every paper
+```
+
+The Publications page (order, topic filters, APA citation and .bib download) and the 4
+newest papers on the home page update automatically. Put PDFs in `files/`. Topic names
+and their order are in `_data/topics.yml`.
 
 ## Add a presentation
-Add a Markdown file to `_presentations/` (copy an existing one). Slides or posters go in `files/`.
+Add a Markdown file to `_presentations/` (copy an existing one). Fields:
+
+```yaml
+title: "Title in Title Case"
+authors: "Qiu, M., & Castro, N."   # APA style
+date: 2027-05-18                   # sets the year, the month and the order
+venue: "Conference name"
+type: "Poster"                     # Poster, Virtual poster, Oral presentation, ...
+location: "City, ST"               # or: Online
+topics: [slp]                      # one or more of: ai-nlp, lang-cog, slp
+slides: "/files/name.pdf"          # optional
+poster: "/files/name.pdf"          # optional
+video: "https://..."               # optional: YouTube, ...
+```
+
+The text below the second `---` is a one-paragraph description. It opens with the
+Description button; leave it empty and there is no button. Slides or posters go in `files/`. Presentations have no
+pages of their own. The note at the top of the page is in `_pages/presentations.html`.
 
 ## Change the home page text
 Everything on the home page (headline, tagline, the title under your photo, and the two

@@ -82,14 +82,7 @@ author:
   youtube          : # Username
   zhihu            : # Username
 
-# Publication Category - The following the list of publication categories and their headings
-publication_category:
-  books:
-    title: 'Books'
-  cogsci:
-    title: 'Language and Cognition'    
-  nlp:
-    title: 'Natural Language Processing'
+# The topics on the Publications page are in _data/topics.yml
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews
@@ -237,14 +230,12 @@ collections:
     output: true
     permalink: /:collection/:path/
   publications:
-    output: true
-    permalink: /:collection/:path/
+    output: false   # papers are listed on /publications/ only; they have no pages of their own
   portfolio:
     output: true
     permalink: /:collection/:path/
   presentations:
-    output: true
-    permalink: /:collection/:path/
+    output: false   # listed on /presentations/ only; they have no pages of their own
 
 
 # These settings control how pages and collections are included in the site
@@ -276,15 +267,6 @@ defaults:
       author_profile: false
       share: false
       comments: false
-  # _publications
-  - scope:
-      path: ""
-      type: publications
-    values:
-      layout: single
-      author_profile: false
-      share: false
-      comments: false
   # _portfolio
   - scope:
       path: ""
@@ -294,14 +276,6 @@ defaults:
       author_profile: false
       share: true
       comment: true
-  # _talks
-  - scope:
-      path: ""
-      type: presentations
-    values:
-      layout: talk
-      author_profile: false
-      share: false
 
 
 # Sass/SCSS

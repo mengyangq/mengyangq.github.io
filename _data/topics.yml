@@ -1,0 +1,17 @@
+# Topics on the Publications page, in the order they are shown.
+#   key:   used in the "topics:" line of each file in _publications/
+#   label: the short name on the colored box
+#   name:  the full name on the filter button (large screens)
+# The box colors are in assets/css/site.css (search for "pub-topic").
+
+- key: ai-nlp
+  label: "AI & NLP"
+  name: "AI and Natural Language Processing"
+
+- key: lang-cog
+  label: "Lang & Cog"
+  name: "Language and Cognition"
+
+- key: slp
+  label: "SLP"
+  name: "Speech-Language Pathology"
