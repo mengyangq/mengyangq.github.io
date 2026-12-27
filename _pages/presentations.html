@@ -8,7 +8,7 @@ author_profile: false
 Grouped by year and month (newest first), then sorted by author, like the Publications page.
 Each presentation is one file in _presentations/; the text below its fields is the description.
 {% endcomment %}
-<p class="pub-intro">These are selected talks and posters without a full proceedings paper. For slides and posters that go with a paper, see <a href="/publications/">Publications</a>. My <a href="/cv/">CV</a> has the full list of presentations.</p>
+<p class="pub-intro">These are selected talks and posters without a full proceedings paper. For slides and posters that go with a paper, see <a href="/publications/">Publications</a>. My <a href="/cv/#conference-presentations">CV</a> has the full list of presentations.</p>
 
 {% assign shown = site.presentations | where_exp: "p", "p.cv_only != true" %}
 {% assign years = shown | group_by_exp: "p", "p.date | date: '%Y'" | sort: "name" | reverse %}
