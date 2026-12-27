@@ -299,7 +299,7 @@ body #main .cv-menu nav a:hover { background: var(--tint); }
 .cv-section:last-of-type { border-bottom: 0; margin-bottom: 0; }
 .cv-section h2 { align-self: start; position: sticky; top: 88px; margin: 0; padding: 0; border: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
 .cv-body h3 { margin: 32px 0 10px; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; color: var(--ink); }
-.cv-body h4 { margin: 18px 0 6px; font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.cv-body h4 { margin: 18px 0 6px; font-family: var(--font-body); font-size: 1rem; font-weight: 400; line-height: 1.5; color: var(--ink); }
 .cv-body > :first-child { margin-top: 0; }
 .cv-body h3 + h4 { margin-top: 0; }
 .cv-items, .cv-cites { list-style: none; margin: 0; padding: 0; }
@@ -310,6 +310,7 @@ body #main .cv-menu nav a:hover { background: var(--tint); }
 .cv-items--two { columns: 2; column-gap: 40px; }
 /* Second lines are indented, so a long name reads as one entry */
 .cv-items--two li { break-inside: avoid; padding-left: 1.25em; text-indent: -1.25em; }
+.cv-name { color: var(--ink); }
 .cv-note { display: block; font-size: 0.9375rem; color: var(--muted); }
 .cv-key { margin: 0; font-size: 0.9375rem; color: var(--muted); }
 .cv-key + .cv-cites { margin-top: 14px; }

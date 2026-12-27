@@ -5,6 +5,7 @@
 #
 # Sections and entries appear in the order below. In an entry:
 #   text:  Markdown (**bold**, *italics*, [link text](url))
+#   name:  a student's name, shown darker before the text (optional)
 #   date:  shown on the left (optional); a repeated date shows once
 #   notes: smaller lines under the text (optional)
 # A group can have "columns: 2" to show a long list in two columns.
@@ -16,7 +17,7 @@
         - text: "**PhD, Communicative Disorders and Sciences (CogSci Track)**"
           date: "2016–2024"
           notes:
-            - "Dissertation: [The Information Accumulation Perspective of Cognitive Aging](https://www.proquest.com/docview/2926380399)"
+            - "Dissertation: The Information Accumulation Perspective of Cognitive Aging"
             - "Advisors: Nichol Castro, PhD; Brendan T. Johns, PhD"
         - text: "**MS, Computational Linguistics/AI and Natural Language Processing**"
           date: "2018–2019"
@@ -81,11 +82,11 @@
         - {text: "SLP 680: Research Methods", date: "Summer 2026"}
     - subheading: "Trent University, Peterborough, ON"
       items:
-        - {text: "PSYC 2400: Introduction to Cognitive Psychology", date: "2022–2025"}
         - {text: "PSYC 2600: Introduction to Learning", date: "2024–2025"}
-        - {text: "PSYC 3220: Neuropsychology", date: "2023–2024"}
         - {text: "PSYC 3430: Memory", date: "2024–2025"}
+        - {text: "PSYC 2400: Introduction to Cognitive Psychology", date: "2022–2025"}
         - {text: "PSYC 3451: Psychology of Language", date: "2022–2025"}
+        - {text: "PSYC 3220: Neuropsychology", date: "2023–2024"}
     - subheading: "Toronto Metropolitan University International College, Toronto, ON"
       items:
         - {text: "CPSY 102: Introduction to Psychology I", date: "2022–2025"}
@@ -98,9 +99,9 @@
     - heading: "Teaching Assistant/Guest Lecturer"
     - subheading: "University of Toronto Scarborough, Scarborough, ON"
       items:
-        - {text: "LINA 01: Introduction to Linguistics", date: "2021–2022"}
         - {text: "LINB 35: Introduction to Computational Linguistics", date: "Winter 2024"}
         - {text: "PSYC 70: Advanced Research Methods Laboratory", date: "Winter 2022"}
+        - {text: "LINA 01: Introduction to Linguistics", date: "2021–2022"}
     - subheading: "Trent University, Peterborough, ON"
       items:
         - {text: "PSYC 2400: Introduction to Cognitive Psychology", date: "Summer 2022"}
@@ -114,14 +115,15 @@
   groups:
     - heading: "Graduate Research (Saint Elizabeth University)"
       items:
-        - text: "**Sara NassrElgrgawi**, Is AI ready for SLP?"
+        - name: "Sara NassrElgrgawi"
+          text: "Is AI Ready for SLP?"
           date: "Spring 2026"
           notes: ["Co-supervised with Dr. Siena Sun"]
     - heading: "Research Practicum/Independent Study (Trent University)"
       items:
-        - {text: "**Amy Deligioridis**, Human–LLM Alignment on Psycholinguistic Tasks", date: "Fall 2025"}
-        - {text: "**Kristen LaRocque**, Use of AI/LLM for Building Educational Applications", date: "Fall 2025"}
-        - {text: "**Zoe Brisebois**, Linguistic Factors in Phonemic Fluency", date: "Fall 2024"}
+        - {name: "Amy Deligioridis", text: "Human–LLM Alignment on Psycholinguistic Tasks", date: "Fall 2025"}
+        - {name: "Kristen LaRocque", text: "Use of AI/LLM for Building Educational Applications", date: "Fall 2025"}
+        - {name: "Zoe Brisebois", text: "Linguistic Factors in Phonemic Fluency", date: "Fall 2024"}
 
 - title: "Service"
   groups:

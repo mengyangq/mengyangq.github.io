@@ -41,7 +41,7 @@ code_data: "https://..."         # optional: GitHub, OSF, ...
 demo: "https://..."              # optional
 
 # Citation (APA 7 and .bib)
-type: journal                    # journal, conference, book or preprint (also for submitted papers)
+type: journal                    # journal, conference, book, dissertation or preprint (also for submitted papers)
 title_apa: "Title in sentence case"   # words capitalized here get {braces} in the .bib title
 venue_apa: "..."                 # optional, only if the citation words the venue differently
 volume: "35"                     # optional
@@ -109,7 +109,7 @@ and the quotes.
 - {text: "Member, Curriculum Committee", date: "2027–Present"}
 
 # A student
-- {text: "**Student Name**, Project title", date: "Spring 2027"}
+- {name: "Student Name", text: "Project title", date: "Spring 2027"}
 
 # A job or degree, with smaller lines underneath
 - text: "**Associate Professor**"

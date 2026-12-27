@@ -23,7 +23,7 @@ _presentations/; an entry with "cv_only: true" shows here and not on those pages
   <div class="cv-body">
   {% if s.list == 'publications' %}
     <p class="cv-key"><b>Bold</b> is my name. <sup>‡</sup> Shared first or corresponding authorship. <sup>*</sup> Student mentee.</p>
-    {% assign list = site.publications | where: "type", "book" %}<h3>Books</h3>{% include cv-list.html items=list kind="paper" %}
+    {% assign books = site.publications | where: "type", "book" %}{% assign list = site.publications | where: "type", "dissertation" | concat: books %}<h3>Dissertation and Books</h3>{% include cv-list.html items=list kind="paper" %}
     {% assign list = site.publications | where: "type", "journal" %}<h3>Journal Articles</h3>{% include cv-list.html items=list kind="paper" %}
     {% assign list = site.publications | where: "type", "conference" %}<h3>Peer-Reviewed Conference Papers</h3>{% include cv-list.html items=list kind="paper" %}
     {% assign list = site.publications | where: "type", "preprint" %}{% if list.size > 0 %}<h3>Preprints and Submitted Manuscripts</h3>{% include cv-list.html items=list kind="paper" %}{% endif %}
@@ -36,7 +36,7 @@ _presentations/; an entry with "cv_only: true" shows here and not on those pages
       {% if g.subheading %}<h4>{{ g.subheading | escape }}</h4>{% endif %}
       {% assign dated = g.items | where_exp: "i", "i.date" %}{% assign last = "" %}
       {% if g.items %}<ul class="cv-items{% if dated.size > 0 %} cv-items--dated{% endif %}{% if g.columns == 2 %} cv-items--two{% endif %}">
-        {% for i in g.items %}<li>{% if dated.size > 0 %}<span class="cv-date{% if i.date == last %} cv-date--same{% endif %}">{{ i.date }}</span>{% endif %}<div>{{ i.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% for n in i.notes %}<span class="cv-note">{{ n | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>{% endfor %}</div></li>{% assign last = i.date %}
+        {% for i in g.items %}<li>{% if dated.size > 0 %}<span class="cv-date{% if i.date == last %} cv-date--same{% endif %}">{{ i.date }}</span>{% endif %}<div>{% if i.name %}<span class="cv-name">{{ i.name | escape }}</span>, {% endif %}{{ i.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% for n in i.notes %}<span class="cv-note">{{ n | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>{% endfor %}</div></li>{% assign last = i.date %}
         {% endfor %}</ul>{% endif %}
     {% endfor %}
   {% endif %}
