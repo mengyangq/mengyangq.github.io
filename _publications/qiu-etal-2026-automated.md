@@ -15,4 +15,5 @@ type: conference
 title_apa: "Automated writing evaluation with corrective feedback"
 venue_apa: "2026 International Conference on Artificial Intelligence and Education (ICAIE)"
 pages: "142–146"
+shared: ["Qiu, M", "Park, J"]
 ---

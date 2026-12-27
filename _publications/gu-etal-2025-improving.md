@@ -14,4 +14,5 @@ slides: "/files/gu_etal_2025_improving_slides.pdf"
 type: conference
 title_apa: "Improving automatic grammatical error annotation for Chinese through linguistically-informed error typology"
 pages: "2781–2798"
+shared: ["Qiu, M", "Park, J"]
 ---

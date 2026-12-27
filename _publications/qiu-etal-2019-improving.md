@@ -13,4 +13,5 @@ pdf: "/files/qiu-etal-2019-improving.pdf"
 type: conference
 title_apa: "Improving precision of grammatical error correction with a cheat sheet"
 pages: "240–245"
+shared: ["Qiu, M", "Chen, X"]
 ---

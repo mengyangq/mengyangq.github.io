@@ -16,7 +16,7 @@ layout: default
         <p class="hero__tagline">{{ page.tagline }}</p>
         <div class="hero__buttons">
           {% if a.email %}<a class="button button--primary" href="mailto:{{ a.email }}">Email me</a>{% endif %}
-          <a class="button {% if a.email %}button--secondary{% else %}button--primary{% endif %}" href="{{ base_path }}/files/CV_MQ.pdf" target="_blank" rel="noopener">CV</a>
+          <a class="button {% if a.email %}button--secondary{% else %}button--primary{% endif %}" href="{{ base_path }}/cv/">CV</a>
         </div>
         <div class="hero__links">
           {% if a.googlescholar %}<a href="{{ a.googlescholar }}">{% include profile-icon.html name="scholar" %}<span>Google Scholar</span></a>{% endif %}
@@ -68,7 +68,7 @@ layout: default
       <div>
         <h2>Recent publications</h2>
         <ul class="feed">
-          {% assign pubs = site.publications | sort: 'date' | reverse %}
+          {% assign pubs = site.publications | where_exp: "p", "p.cv_only != true" | sort: 'date' | reverse %}
           {% for p in pubs limit: page.publications_count %}
           <li>
             <a class="feed__title" href="{{ p.link }}">{{ p.title }}</a>

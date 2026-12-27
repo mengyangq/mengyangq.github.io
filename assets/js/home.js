@@ -1,11 +1,11 @@
-/* Home page touches: a slowly drifting network behind the hero, and sections that fade up as they scroll into view.
+/* A slowly drifting network behind the home page hero, and home and CV sections that fade up as they scroll into view.
    Both stay still for visitors who prefer reduced motion. */
 (function () {
   var root = document.documentElement;
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* 1. Fade up on scroll */
-  var items = document.querySelectorAll(".home-section .section-title, .home-section .card, .home-section h2, .home-section li, .home-section .more-link");
+  var items = document.querySelectorAll(".home-section .section-title, .home-section .card, .home-section h2, .home-section li, .home-section .more-link, .cv-section h2, .cv-section h3, .cv-section h4, .cv-section li, .cv-key");
   if (!still && "IntersectionObserver" in window) {
     root.classList.add("has-reveal");
     var seen = new IntersectionObserver(function (entries) {

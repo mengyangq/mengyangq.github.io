@@ -14,4 +14,5 @@ poster: "/files/qiu_etal_2026_llm_poster.pdf"
 type: conference
 title_apa: "Can LLMs simulate human behavioral variability? A case study in the phonemic fluency task"
 pages: "250–263"
+students: ["Brisebois, Z"]
 ---

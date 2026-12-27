@@ -1,0 +1,19 @@
+{% comment %} Papers or presentations on the CV page, newest first, then by author.
+   include.items: the list; include.kind: "paper" or "talk". {% endcomment %}
+{% assign years = include.items | group_by_exp: "p", "p.date | date: '%Y'" | sort: "name" | reverse %}
+<ol class="cv-cites">
+{% for y in years %}
+  {% if include.kind == 'talk' %}{% assign months = y.items | group_by_exp: "p", "p.date | date: '%m'" | sort: "name" | reverse %}{% else %}{% assign months = y.items | group_by_exp: "p", "p.date | date: '%Y'" %}{% endif %}
+  {% assign first = true %}
+  {% for m in months %}
+    {% capture keys %}{% for p in m.items %}{{ p.authors | remove: '& ' | downcase }}|{{ forloop.index0 }}{% unless forloop.last %}~{% endunless %}{% endfor %}{% endcapture %}
+    {% assign keys = keys | split: '~' | sort %}
+    {% for k in keys %}{% assign i = k | split: '|' | last | plus: 0 %}{% assign p = m.items[i] %}
+    {% assign people = p.authors | remove: '& ' | split: '., ' %}
+    {% capture authors %}{% for a in people %}{% assign who = a | append: '~' | remove: '.~' | remove: '~' %}{% unless forloop.first %}, {% if forloop.last %}&amp; {% endif %}{% endunless %}{% if who == 'Qiu, M' %}<b>{{ who }}.</b>{% else %}{{ who }}.{% endif %}{% if p.shared contains who %}<sup>‡</sup>{% endif %}{% if p.students contains who %}<sup>*</sup>{% endif %}{% endfor %}{% endcapture %}
+    {% assign title = p.title_apa | default: p.title | escape %}{% assign last_char = title | slice: -1 %}{% capture month %}{{ p.date | date: "%B" }}{% endcapture %}
+  <li><span class="cv-date{% unless first %} cv-date--same{% endunless %}">{{ y.name }}</span><span class="cv-cite">{{ authors }}{% if include.kind == 'talk' %} ({{ y.name }}, {{ p.cv_dates | default: month }}). <em>{{ title }}</em> [{% if p.type contains 'oster' %}Poster presentation{% else %}{{ p.type }}{% endif %}]. {{ p.venue | escape }}, {{ p.location }}.{% if p.cv_note %} <b>({{ p.cv_note }})</b>{% endif %}{% elsif p.type == 'book' %} ({{ y.name }}). <em>{{ title }}</em>. {{ p.venue }}.{% else %} ({{ y.name }}). {{ title }}{% unless last_char == '?' %}.{% endunless %} <em>{{ p.venue_apa | default: p.venue | escape }}{% if p.volume %}, {{ p.volume }}{% endif %}</em>{% if p.issue %}({{ p.issue }}){% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}.{% endif %}{% if p.status %} {{ p.status }}.{% endif %}{% if p.link %} <a href="{{ p.link }}" aria-label="Link: {{ title }}">Link</a>{% endif %}</span></li>
+    {% assign first = false %}{% endfor %}
+  {% endfor %}
+{% endfor %}
+</ol>

@@ -1,0 +1,180 @@
+# Everything on the CV page (/cv/) except papers and presentations.
+#
+# Papers and presentations are NOT listed here. They come from _publications/ and
+# _presentations/, so each one is written down only once.
+#
+# Sections and entries appear in the order below. In an entry:
+#   text:  Markdown (**bold**, *italics*, [link text](url))
+#   date:  shown on the left (optional); a repeated date shows once
+#   notes: smaller lines under the text (optional)
+# A group can have "columns: 2" to show a long list in two columns.
+
+- title: "Education"
+  groups:
+    - heading: "University at Buffalo, Buffalo, NY"
+      items:
+        - text: "**PhD, Communicative Disorders and Sciences (CogSci Track)**"
+          date: "2016–2024"
+          notes:
+            - "Dissertation: [The Information Accumulation Perspective of Cognitive Aging](https://www.proquest.com/docview/2926380399)"
+            - "Advisors: Nichol Castro, PhD; Brendan T. Johns, PhD"
+        - text: "**MS, Computational Linguistics/AI and Natural Language Processing**"
+          date: "2018–2019"
+          notes:
+            - "MS Project: Artificial Error Generation with Fluency Filtering"
+            - "Advisor: Jungyeul Park, PhD"
+        - text: "**MA, General Linguistics**"
+          date: "2013–2015"
+          notes:
+            - "MA Project: Verb Aspect and the Activation of Location Information"
+            - "Advisor: Jean-Pierre Koenig, PhD"
+        - text: "**BA, Psychology & Linguistics (Honors in Language and Cognition)**"
+          date: "2010–2013"
+          notes:
+            - "Honors Thesis: Personifications in Mandarin and English"
+            - "Advisor: Jean-Pierre Koenig, PhD"
+            - "Summa Cum Laude; Minor in Sociology"
+
+- title: "Academic Positions"
+  groups:
+    - items:
+        - text: "**Assistant Professor**"
+          date: "2026–Present"
+          notes: ["Department of Speech-Language Pathology, Saint Elizabeth University, Morristown, NJ"]
+        - text: "**Assistant Professor**"
+          date: "2023–2025"
+          notes: ["Department of Psychology, Trent University, Peterborough, ON"]
+        - text: "**Graduate Research Trainee**"
+          date: "Fall 2021"
+          notes: ["McGill Cognitive Computing Lab, McGill University, Montreal, QC"]
+
+- title: "Publications"
+  list: publications      # filled in from _publications/
+
+- title: "Conference Presentations"
+  list: presentations     # filled in from _presentations/
+
+- title: "Honors & Awards"
+  groups:
+    - items:
+        - text: "NIDCD Research Symposium in Clinical Aphasiology Student Fellowship, $1600"
+          date: "2022"
+        - text: "Mark Diamond Research Fund, University at Buffalo, $2964"
+          date: "2020–2021"
+        - text: "New York State Graduate Student Employees Union Award, $2202.50"
+          date: "2015"
+        - text: "Wolfgang Wölck Outstanding Graduating Senior Award, University at Buffalo, $250"
+          date: "2013"
+
+- title: "Teaching"
+  groups:
+    - heading: "Instructor of Record"
+    - subheading: "Saint Elizabeth University, Morristown, NJ"
+      items:
+        - {text: "SLP 100: Introduction to Communication Disorders (asynchronous)", date: "2026–Present"}
+        - {text: "SLP 330: Introduction to Audiology (asynchronous)", date: "2026–Present"}
+        - {text: "SLP 401: Introduction to Audiology and Aural Rehabilitation", date: "2026–Present"}
+        - {text: "SLP 402: Aural Rehabilitation", date: "2026–Present"}
+        - {text: "SLP 645: Aphasia and Cognitive Communication Disorders", date: "2026–Present"}
+        - {text: "SLP 650: Special Topics Seminar: Memory and Cognition", date: "2026–Present"}
+        - {text: "SLP 675: Motor Speech Disorders", date: "2026–Present"}
+        - {text: "SLP 680: Research Methods", date: "Summer 2026"}
+    - subheading: "Trent University, Peterborough, ON"
+      items:
+        - {text: "PSYC 2400: Introduction to Cognitive Psychology", date: "2022–2025"}
+        - {text: "PSYC 2600: Introduction to Learning", date: "2024–2025"}
+        - {text: "PSYC 3220: Neuropsychology", date: "2023–2024"}
+        - {text: "PSYC 3430: Memory", date: "2024–2025"}
+        - {text: "PSYC 3451: Psychology of Language", date: "2022–2025"}
+    - subheading: "Toronto Metropolitan University International College, Toronto, ON"
+      items:
+        - {text: "CPSY 102: Introduction to Psychology I", date: "2022–2025"}
+    - subheading: "University of Guelph, Guelph, ON"
+      items:
+        - {text: "PSYC 1010: Making Sense of Data in Psychological Research", date: "Winter 2022"}
+    - subheading: "University at Buffalo, Buffalo, NY"
+      items:
+        - {text: "CHI 101 & 102: First-Year Chinese", date: "2013–2015"}
+    - heading: "Teaching Assistant/Guest Lecturer"
+    - subheading: "University of Toronto Scarborough, Scarborough, ON"
+      items:
+        - {text: "LINA 01: Introduction to Linguistics", date: "2021–2022"}
+        - {text: "LINB 35: Introduction to Computational Linguistics", date: "Winter 2024"}
+        - {text: "PSYC 70: Advanced Research Methods Laboratory", date: "Winter 2022"}
+    - subheading: "Trent University, Peterborough, ON"
+      items:
+        - {text: "PSYC 2400: Introduction to Cognitive Psychology", date: "Summer 2022"}
+    - subheading: "University at Buffalo, Buffalo, NY"
+      items:
+        - {text: "CDS 151: Introduction to Speech-Language Pathology and Audiology", date: "2016–2021"}
+        - {text: "CDS 564: Language Disorders in Adults", date: "2017–2019"}
+        - {text: "CDS 480/687: Disorders of Memory", date: "2017–2019"}
+
+- title: "Student Supervision"
+  groups:
+    - heading: "Graduate Research (Saint Elizabeth University)"
+      items:
+        - text: "**Sara NassrElgrgawi**, Is AI ready for SLP?"
+          date: "Spring 2026"
+          notes: ["Co-supervised with Dr. Siena Sun"]
+    - heading: "Research Practicum/Independent Study (Trent University)"
+      items:
+        - {text: "**Amy Deligioridis**, Human–LLM Alignment on Psycholinguistic Tasks", date: "Fall 2025"}
+        - {text: "**Kristen LaRocque**, Use of AI/LLM for Building Educational Applications", date: "Fall 2025"}
+        - {text: "**Zoe Brisebois**, Linguistic Factors in Phonemic Fluency", date: "Fall 2024"}
+
+- title: "Service"
+  groups:
+    - heading: "Ad Hoc Journal Article Reviews"
+      columns: 2
+      items:
+        - text: "Acta Psychologica"
+        - text: "Annals of the New York Academy of Sciences"
+        - text: "Applied Corpus Linguistics"
+        - text: "Behavior Research Methods"
+        - text: "IEEE Transactions on Audio, Speech, and Language Processing"
+        - text: "IEEE Transactions on Emerging Topics in Computational Intelligence"
+        - text: "Intelligent Systems with Applications"
+        - text: "Journal of Medical Internet Research"
+        - text: "Journal of Speech, Language, and Hearing Research"
+        - text: "Language Resources and Evaluation"
+        - text: "Natural Language Processing"
+        - text: "Nature Communications"
+        - text: "Social Sciences & Humanities Open"
+    - heading: "Ad Hoc Grant Proposal Reviews"
+      items:
+        - {text: "Dutch Research Council (NWO), Open Technology Programme", date: "2026"}
+    - heading: "Conference Reviews"
+      items:
+        - {text: "Association for Computational Linguistics Rolling Review (Reviewer, Area Chair)", date: "2025–Present"}
+        - {text: "Annual Meeting of the Cognitive Science Society", date: "2022–Present"}
+        - {text: "Workshop on Innovative Use of NLP for Building Educational Applications", date: "2020–Present"}
+        - {text: "EMNLP System Demonstration", date: "2026"}
+        - {text: "Workshop on Computational Developmental Linguistics", date: "2026"}
+        - {text: "ACL Student Research Workshop (Pre-Submission Mentorship)", date: "2026"}
+        - {text: "IJCNLP-AACL Student Research Workshop (Pre-Submission Mentorship, Regular Reviews)", date: "2025"}
+        - {text: "Conference on Empirical Methods in Natural Language Processing (EMNLP)", date: "2023"}
+    - heading: "University-level (Saint Elizabeth University)"
+      items:
+        - {text: "Member, Academic Technology Committee", date: "2026–2029"}
+    - heading: "Departmental (Saint Elizabeth University)"
+      items:
+        - {text: "Web Editor", date: "2026–Present"}
+        - {text: "Member, SLP Admissions Committee", date: "2026–2029"}
+        - {text: "Member, SLP Clinical Administrator Search Committee", date: "Spring 2026"}
+    - heading: "Departmental (Trent University)"
+      items:
+        - {text: "Member, Research Experience/Ethics Subcommittee", date: "Fall 2025"}
+
+- title: "Technical Skills"
+  groups:
+    - items:
+        - text: "**Programming:** Python, JavaScript, Java, R, Matlab"
+        - text: "**Experiment:** jsPsych, PsychoPy/JS, JATOS, psiTurk, E-Prime"
+        - text: "**NLP:** PyTorch, Transformers, SpaCy, NLTK, Stanza"
+        - text: "**Others:** LaTeX, HTML, SQL, Prolog, Praat"
+
+- title: "Languages"
+  groups:
+    - items:
+        - text: "Mandarin (native), English (fluent)"

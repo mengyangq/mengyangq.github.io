@@ -12,15 +12,16 @@ Each paper is one file in _publications/; the topics are listed in _data/topics.
 <p class="pub-intro">You can also find my articles on <a href="{{ site.author.googlescholar }}">my Google Scholar profile</a>.</p>
 {% endif %}
 
+{% assign shown = site.publications | where_exp: "p", "p.cv_only != true" %}
 <div class="pub-filters" role="group" aria-label="Show publications by topic">
-  <button type="button" class="pub-filter" data-topic="" aria-pressed="true">All <span>{{ site.publications | size }}</span></button>
+  <button type="button" class="pub-filter" data-topic="" aria-pressed="true">All <span>{{ shown | size }}</span></button>
   {% for t in site.data.topics %}
-  {% assign papers = site.publications | where_exp: "p", "p.topics contains t.key" %}
+  {% assign papers = shown | where_exp: "p", "p.topics contains t.key" %}
   <button type="button" class="pub-filter" data-topic="{{ t.key }}" aria-pressed="false"><span class="pub-filter__long">{{ t.name | escape }} ({{ t.label | escape }})</span><span class="pub-filter__short">{{ t.label | escape }}</span> <span>{{ papers | size }}</span></button>
   {% endfor %}
 </div>
 
-{% assign years = site.publications | group_by_exp: "p", "p.date | date: '%Y'" | sort: "name" | reverse %}
+{% assign years = shown | group_by_exp: "p", "p.date | date: '%Y'" | sort: "name" | reverse %}
 {% for y in years %}
 <section class="pub-year">
   <h2>{{ y.name }}</h2>

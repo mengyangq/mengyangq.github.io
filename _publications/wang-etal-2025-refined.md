@@ -14,4 +14,5 @@ poster: "/files/wang_etal_2025_refined_poster.pdf"
 type: conference
 title_apa: "Refined evaluation for end-to-end grammatical error correction using an alignment-based approach"
 pages: "774–785"
+shared: ["Qiu, M", "Park, J"]
 ---
