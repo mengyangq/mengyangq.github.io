@@ -12,5 +12,4 @@ pdf: "/files/park-qiu-2024-frustratingly.pdf"
 # Citation (APA 7 and .bib)
 type: conference
 title_apa: "Frustratingly simple prompting-based text denoising"
-bibkey: park2024frustratingly
 ---

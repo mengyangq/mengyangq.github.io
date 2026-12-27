@@ -15,5 +15,4 @@ title_apa: "Progress toward estimating the minimal clinically important differen
 volume: "68"
 issue: "7S"
 pages: "3480–3494"
-bibkey: stipancic2025progress
 ---

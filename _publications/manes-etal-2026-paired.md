@@ -15,5 +15,4 @@ title_apa: "Paired-comparison versus cross-sectional approaches for assessing lo
 volume: "35"
 issue: "5"
 pages: "2243–2261"
-bibkey: manes2026paired
 ---

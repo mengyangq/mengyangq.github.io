@@ -15,5 +15,4 @@ title_apa: "Bias in large language models: Origin, evaluation, and mitigation"
 volume: "15"
 issue: "9"
 pages: "1824"
-bibkey: guo2026bias
 ---

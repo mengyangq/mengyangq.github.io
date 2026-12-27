@@ -16,5 +16,4 @@ type: conference
 title_apa: "Structural comparisons of noun and verb networks in the mental lexicon"
 volume: "43"
 pages: "1649–1655"
-bibkey: qiu2021structural
 ---

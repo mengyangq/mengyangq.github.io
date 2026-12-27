@@ -22,6 +22,9 @@ Add a Markdown file to `_publications/` (copy an existing one as a template) and
 the fields between the `---` lines. Leave out any line you don't need; nothing goes below
 the second `---`.
 
+The file name becomes the citation key in the .bib file, so name it like
+`qiu-etal-2027-word.md` (or `qiu-johns-2027-word.md` for two authors).
+
 ```yaml
 title: "Title in Title Case"
 authors: "Qiu, M., Castro, N., & Johns, B. T."   # APA style; page and .bib use this too
@@ -39,12 +42,11 @@ demo: "https://..."              # optional
 
 # Citation (APA 7 and .bib)
 type: journal                    # or: conference
-title_apa: "Title in sentence case"
+title_apa: "Title in sentence case"   # words capitalized here get {braces} in the .bib title
 venue_apa: "..."                 # optional, only if the citation words the venue differently
 volume: "35"                     # optional
 issue: "5"                       # optional
 pages: "2243–2261"               # optional (or the article number)
-bibkey: qiu2027word              # must be different for every paper
 ```
 
 The Publications page (order, topic filters, APA citation and .bib download) and the 4

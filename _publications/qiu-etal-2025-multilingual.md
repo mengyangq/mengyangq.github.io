@@ -15,5 +15,4 @@ code_data: "https://github.com/open-writing-evaluation/jp_errant_bea"
 type: conference
 title_apa: "Multilingual grammatical error annotation: Combining language-agnostic framework with language-specific flexibility"
 pages: "202–212"
-bibkey: qiu2025multilingual
 ---

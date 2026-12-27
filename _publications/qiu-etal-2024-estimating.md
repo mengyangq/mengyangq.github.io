@@ -15,5 +15,4 @@ type: conference
 title_apa: "Estimating type of print exposure across aging through author production"
 volume: "46"
 pages: "1175–1181"
-bibkey: qiu2024estimating
 ---

@@ -16,5 +16,4 @@ title_apa: "A network analysis of the semantic evolution of ‘fruit’ and ‘s
 volume: "61"
 issue: "2"
 pages: "121–172"
-bibkey: li2025network
 ---

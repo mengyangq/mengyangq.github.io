@@ -14,5 +14,4 @@ poster: "/files/qiu_park_2019_artificial_poster.pdf"
 type: conference
 title_apa: "Artificial error generation with fluency filtering"
 pages: "87–91"
-bibkey: qiu2019artificial
 ---

@@ -3,6 +3,7 @@
 {% assign month = p.date | date: '%b' %}
 {% assign year = p.date | date: '%Y' %}
 {% assign cite_venue = p.venue_apa | default: p.venue %}
+{% assign key = p.path | split: '/' | last | remove: '.md' %}
 
 {% comment %} Author line: last names only, own name in bold. {% endcomment %}
 {% assign people = p.authors | remove: '& ' | split: '., ' %}
@@ -10,9 +11,28 @@
 
 {% comment %} BibTeX, built from the same fields as the APA citation. {% endcomment %}
 {% assign bib_authors = p.authors | replace: '., & ', '. and ' | replace: '., ', '. and ' %}
-{% assign open = '{{' %}{% assign close = '}}' %}
-{% capture bib %}{% if p.type == 'journal' %}@article{% else %}@inproceedings{% endif %}{ {{- p.bibkey -}} ,
-  title = {{ open }}{{ p.title | split: '&' | join: '\&' }}{{ close }},
+{% comment %} In the title, braces go only around words that keep their capitals in the
+   sentence-case title (title_apa): names and acronyms. BibTeX already keeps the first
+   word of the title and the first word after a colon. {% endcomment %}
+{% assign apa_words = p.title_apa | split: ' ' %}
+{% assign title_words = p.title | split: '&' | join: '\&' | split: ' ' %}
+{% assign bib_title = '' %}{% assign start = true %}
+{% for w in title_words %}
+  {% assign word = apa_words[forloop.index0] %}
+  {% if start %}{% assign word = word | slice: 1, 100 %}{% endif %}
+  {% assign lower = word | downcase %}
+  {% assign out = w %}
+  {% if word != lower %}
+    {% assign core = w | remove: ':' | remove: '?' | remove: ',' %}
+    {% assign braced = '{' | append: core | append: '}' %}
+    {% assign out = w | replace: core, braced %}
+  {% endif %}
+  {% assign bib_title = bib_title | append: ' ' | append: out %}
+  {% assign start = false %}{% if w contains ':' %}{% assign start = true %}{% endif %}
+{% endfor %}
+{% assign bib_title = bib_title | strip %}
+{% capture bib %}{% if p.type == 'journal' %}@article{% else %}@inproceedings{% endif %}{ {{- key -}} ,
+  title = { {{- bib_title -}} },
   author = { {{- bib_authors -}} },
   {% if p.type == 'journal' %}journal{% else %}booktitle{% endif %} = { {{- cite_venue | split: '&' | join: '\&' -}} },
   year = { {{- year -}} },
@@ -23,8 +43,8 @@
 {%- if p.pages %}
   pages = { {{- p.pages | replace: '–', '--' -}} },{% endif %}
 {%- if p.link contains 'doi.org/' %}
-  doi = { {{- p.link | split: 'doi.org/' | last -}} },{% endif %}
-  url = { {{- p.link -}} }
+  doi = { {{- p.link | split: 'doi.org/' | last -}} }{% else %}
+  url = { {{- p.link -}} }{% endif %}
 }
 {% endcapture %}
 <li class="pub" data-topics="{{ p.topics | join: ' ' }}" data-month="{{ month }}">
@@ -38,18 +58,18 @@
   <div class="pub__buttons">
     <a class="pub-btn" href="{{ p.link }}" aria-label="Link: {{ p.title | escape }}">Link</a>
     {% if p.pdf %}<a class="pub-btn" href="{{ p.pdf }}" aria-label="PDF: {{ p.title | escape }}">PDF</a>{% endif %}
-    <button type="button" class="pub-btn" data-cite aria-expanded="false" aria-controls="cite-{{ p.bibkey }}" aria-label="Cite: {{ p.title | escape }}">Cite</button>
+    <button type="button" class="pub-btn" data-cite aria-expanded="false" aria-controls="cite-{{ key }}" aria-label="Cite: {{ p.title | escape }}">Cite</button>
     {% if p.poster %}<a class="pub-btn" href="{{ p.poster }}" aria-label="Poster: {{ p.title | escape }}">Poster</a>{% endif %}
     {% if p.slides %}<a class="pub-btn" href="{{ p.slides }}" aria-label="Slides: {{ p.title | escape }}">Slides</a>{% endif %}
     {% if p.code_data %}<a class="pub-btn" href="{{ p.code_data }}" aria-label="Code/Data: {{ p.title | escape }}">Code/Data</a>{% endif %}
     {% if p.demo %}<a class="pub-btn" href="{{ p.demo }}" aria-label="Demo: {{ p.title | escape }}">Demo</a>{% endif %}
   </div>
-  <div class="pub__cite" id="cite-{{ p.bibkey }}" hidden>
+  <div class="pub__cite" id="cite-{{ key }}" hidden>
     <p class="pub__cite-label">APA 7</p>
     <p class="pub__apa">{{ p.authors | escape }} ({{ year }}). {{ p.title_apa | escape }}. <em>{{ cite_venue | escape }}{% if p.volume %}, {{ p.volume }}{% endif %}</em>{% if p.issue %}({{ p.issue }}){% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}. <a href="{{ p.link }}">{{ p.link }}</a></p>
     <div class="pub__buttons">
       <button type="button" class="pub-btn" data-copy>Copy citation</button>
-      <a class="pub-btn" download="{{ p.bibkey }}.bib" href="data:application/x-bibtex;charset=utf-8,{{ bib | url_encode | replace: '+', '%20' }}">Download .bib</a>
+      <a class="pub-btn" download="{{ key }}.bib" href="data:application/x-bibtex;charset=utf-8,{{ bib | url_encode | replace: '+', '%20' }}">Download .bib</a>
     </div>
   </div>
 </li>

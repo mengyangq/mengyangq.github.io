@@ -16,5 +16,4 @@ title_apa: "Semantic diversity in paired-associate learning: Further evidence fo
 volume: "27"
 issue: "1"
 pages: "114–121"
-bibkey: qiu2020semantic
 ---
