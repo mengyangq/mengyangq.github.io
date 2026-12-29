@@ -129,6 +129,10 @@ If someone skims only the dark text, they should get the main point. If most of 
 ### News
 - Grouped by year. Each month shows once.
 
+### Site icon
+- White Q (Inter Bold) with a light blue text cursor (`#8FC1FA`) on a `#005BBB` rounded square. The cursor stands for language meeting computing.
+- The files are in `images/` and are linked in `_includes/head/custom.html`. `favicon.svg` is the original. After a change, remake the PNG and ICO files from it and raise the `?v=` number.
+
 ## 6. Buttons and links
 
 | Type | Look | Class |
