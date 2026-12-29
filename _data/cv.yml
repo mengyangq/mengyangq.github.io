@@ -5,7 +5,7 @@
 #
 # Sections and entries appear in the order below. In an entry:
 #   text:  Markdown (**bold**, *italics*, [link text](url))
-#   name:  a student's name, shown darker before the text (optional)
+#   name:  a student or award name, shown darker before the text (optional)
 #   date:  shown on the left (optional); a repeated date shows once
 #   notes: smaller lines under the text (optional)
 # A group can have "columns: 2" to show a long list in two columns.
@@ -58,13 +58,17 @@
 - title: "Honors & Awards"
   groups:
     - items:
-        - text: "NIDCD Research Symposium in Clinical Aphasiology Student Fellowship, $1600"
+        - name: "NIDCD Research Symposium in Clinical Aphasiology Student Fellowship"
+          text: "$1600"
           date: "2022"
-        - text: "Mark Diamond Research Fund, University at Buffalo, $2964"
+        - name: "Mark Diamond Research Fund"
+          text: "University at Buffalo, $2964"
           date: "2020–2021"
-        - text: "New York State Graduate Student Employees Union Award, $2202.50"
+        - name: "New York State Graduate Student Employees Union Award"
+          text: "$2202.50"
           date: "2015"
-        - text: "Wolfgang Wölck Outstanding Graduating Senior Award, University at Buffalo, $250"
+        - name: "Wolfgang Wölck Outstanding Graduating Senior Award"
+          text: "University at Buffalo, $250"
           date: "2013"
 
 - title: "Teaching"

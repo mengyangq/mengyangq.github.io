@@ -3,7 +3,8 @@
 Personal academic website of Mengyang Qiu, built with Jekyll and hosted on GitHub Pages.
 Designed in collaboration with Claude.
 
-**To add news, publications or presentations, or change the CV or the home page, see [UPDATING.md](UPDATING.md).**
+**To add news, publications or presentations, or change the CV or the home page, see [UPDATING.md](UPDATING.md).
+For fonts, colors, layout and other design rules, see [DESIGN.md](DESIGN.md).**
 
 ## How the site is organized
 - **Home** (`_layouts/home.html`, text in `_pages/about.md`): hero with photo, links and a

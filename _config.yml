@@ -161,6 +161,7 @@ include:
 exclude:
   - _to_delete
   - UPDATING.md
+  - DESIGN.md
   - README.md
   - CONTRIBUTING.md
   - markdown_generator

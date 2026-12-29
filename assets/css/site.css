@@ -310,7 +310,7 @@ body #main .cv-menu nav a:hover { background: var(--tint); }
 .cv-items--two { columns: 2; column-gap: 40px; }
 /* Second lines are indented, so a long name reads as one entry */
 .cv-items--two li { break-inside: avoid; padding-left: 1.25em; text-indent: -1.25em; }
-.cv-name { color: var(--ink); }
+.cv-name { color: var(--ink); }   /* names, awards and titles: darker than the text around them */
 .cv-note { display: block; font-size: 0.9375rem; color: var(--muted); }
 .cv-key { margin: 0; font-size: 0.9375rem; color: var(--muted); }
 .cv-key + .cv-cites { margin-top: 14px; }

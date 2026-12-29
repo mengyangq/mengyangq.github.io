@@ -141,6 +141,8 @@ Edit `_pages/teaching.html` (links to SLP Education and its labs).
 Edit `_data/navigation.yml`.
 
 ## Colors, fonts, layout
+The design rules are in `DESIGN.md`. Read it before changing how anything looks.
+
 All of the new design is in `assets/css/site.css`. Colors are variables at the top
 (Buffalo blue `#005BBB`); the dark-mode colors are right below them. Dark mode follows
 the visitor's system setting. The page frame (header, footer) is in
