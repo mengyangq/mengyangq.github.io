@@ -33,7 +33,7 @@ How the site should look and behave. Read this before changing any layout, color
 | Months, topic tags | 0.8125rem | 600 |
 
 - Use `rem`, not `px`, so that a visitor's browser text setting works.
-- Nothing is smaller than 12 px (0.75rem), except the raised ‡ and * marks.
+- Nothing is smaller than 12 px (0.75rem), except the raised ‡, † and * marks.
 - Keep running text to about 75 characters per line (`max-width: 44rem`).
 
 ## 3. Colors
@@ -122,6 +122,7 @@ If someone skims only the dark text, they should get the main point. If most of 
 ### CV
 - Section titles on the left, entries on the right. "Jump to section" is a dropdown that stays at the top.
 - One date column on the left for every section.
+- Author marks: ‡ shared first or corresponding authorship, † only corresponding author, * student mentee. The † note appears by itself once a paper uses it.
 - Teaching is grouped by role, then university, newest first.
 - No print or PDF button, no email line, no street address and no references. (Printing from the browser still gives a clean page.)
 

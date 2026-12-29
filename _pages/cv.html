@@ -22,7 +22,7 @@ _presentations/; an entry with "cv_only: true" shows here and not on those pages
   <h2>{{ s.title | escape }}</h2>
   <div class="cv-body">
   {% if s.list == 'publications' %}
-    <p class="cv-key"><b>Bold</b> is my name. <sup>‡</sup> Shared first or corresponding authorship. <sup>*</sup> Student mentee.</p>
+    {% assign sole = site.publications | where_exp: "p", "p.corresponding" %}<p class="cv-key"><b>Bold</b> is my name. <sup>‡</sup> Shared first or corresponding authorship. {% if sole.size > 0 %}<sup>†</sup>&nbsp;Sole corresponding author. {% endif %}<sup>*</sup>&nbsp;Student mentee.</p>
     {% assign books = site.publications | where: "type", "book" %}{% assign list = site.publications | where: "type", "dissertation" | concat: books %}<h3>Dissertation and Books</h3>{% include cv-list.html items=list kind="paper" %}
     {% assign list = site.publications | where: "type", "journal" %}<h3>Journal Articles</h3>{% include cv-list.html items=list kind="paper" %}
     {% assign list = site.publications | where: "type", "conference" %}<h3>Peer-Reviewed Conference Papers</h3>{% include cv-list.html items=list kind="paper" %}

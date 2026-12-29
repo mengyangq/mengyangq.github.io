@@ -52,6 +52,7 @@ pages: "2243–2261"               # optional (or the article number)
 cv_only: true                    # list it on the CV but not on the Publications page
 status: "Submitted"              # note after the citation: Submitted, Under review, Accepted, ...
 shared: ["Qiu, M", "Park, J"]    # gets ‡: shared first or corresponding authors (no last period)
+corresponding: ["Qiu, M"]        # gets †: the only corresponding author (no last period)
 students: ["Brisebois, Z"]       # gets *: student mentees (no last period)
 ```
 
