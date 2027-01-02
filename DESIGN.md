@@ -77,7 +77,7 @@ Topic tags (names and order are in `_data/topics.yml`):
 
 | Style | Use for |
 |---|---|
-| `--ink`, bold | Headings, degrees, positions, my name in author lists, labels such as "Programming:" |
+| `--ink`, bold | Headings, degrees, positions, my name in author lists |
 | `--ink`, regular | The name or title in a line with other details: paper titles, awards, students. Also small subheadings, such as universities under Teaching |
 | `--body` | Details and lines with a single item: coauthors, venues, courses, journals, service |
 | `--muted` | Dates, advisors, departments, notes |
@@ -124,7 +124,7 @@ If someone skims only the dark text, they should get the main point. If most of 
 - One date column on the left for every section.
 - Author marks: ‡ shared first or corresponding authorship, † only corresponding author, * student mentee. The † note appears by itself once a paper uses it.
 - Teaching is grouped by role, then university, newest first.
-- No print or PDF button, no email line, no street address and no references. (Printing from the browser still gives a clean page.)
+- No print or PDF button, no email line, no street address, no references, and no technical skills or languages sections. (Printing from the browser still gives a clean page.)
 
 ### News
 - Grouped by year. Each month shows once.

@@ -171,16 +171,3 @@
     - heading: "Departmental (Trent University)"
       items:
         - {text: "Member, Research Experience/Ethics Subcommittee", date: "Fall 2025"}
-
-- title: "Technical Skills"
-  groups:
-    - items:
-        - text: "**Programming:** Python, JavaScript, Java, R, Matlab"
-        - text: "**Experiment:** jsPsych, PsychoPy/JS, JATOS, psiTurk, E-Prime"
-        - text: "**NLP:** PyTorch, Transformers, SpaCy, NLTK, Stanza"
-        - text: "**Others:** LaTeX, HTML, SQL, Prolog, Praat"
-
-- title: "Languages"
-  groups:
-    - items:
-        - text: "Mandarin (native), English (fluent)"
